@@ -1,0 +1,46 @@
+database:
+  host: localhost
+  port: 5432
+  name: geocoding_db
+  user: geocoding_user
+  password: ${DB_PASSWORD}   # set via environment variable
+  pool_size: 5
+  max_overflow: 10
+
+vendor:
+  name: "HERE"                # HERE | TomTom | OpenStreetMap | Tiger
+  feed_type: "ADDRESS_POINTS"
+  feed_version: "2025-Q1"
+
+ingestion:
+  input_dir: "data/"
+  file_pattern: "*.csv"
+  encoding: "utf-8"
+  delimiter: ","
+  chunk_size: 5000            # rows per batch for large files
+
+transformation:
+  street_type_standardize: true
+  direction_standardize: true
+  postal_code_normalize: true  # strip spaces, uppercase
+  drop_duplicates: true
+
+validation:
+  geocode_confidence_threshold: 0.70
+  coordinate_bounds:
+    lat_min: -90.0
+    lat_max: 90.0
+    lon_min: -180.0
+    lon_max: 180.0
+  required_fields:
+    - house_number
+    - street_name
+    - city
+    - state_code
+    - postal_code
+    - country_code
+
+logging:
+  level: INFO
+  log_dir: "logs/"
+  log_file: "pipeline.log"

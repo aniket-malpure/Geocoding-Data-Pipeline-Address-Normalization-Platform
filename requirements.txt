@@ -1,0 +1,5 @@
+pandas==2.2.2
+psycopg2-binary==2.9.9
+SQLAlchemy==2.0.30
+PyYAML==6.0.1
+pytest==8.2.0
